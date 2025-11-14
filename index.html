@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>词语填空练习</title>
+<style>
+  body {
+    font-family: "楷体", serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('https://wallpaperaccess.com/full/1907541.jpg'); /* 背景图，可替换 */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .container {
+    width: 700px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    border: 4px solid #d4af7f; /* 高级感边框 */
+    box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+    text-align: center;
+  }
+
+  .sentence {
+    font-size: 30px; /* 字体加大 */
+    margin-bottom: 40px;
+    min-height: 80px;
+    line-height: 1.5;
+  }
+
+  .options button {
+    font-size: 26px; /* 选项字体更大 */
+    padding: 15px 25px;
+    margin: 12px;
+    border-radius: 16px;
+    border: 2px solid #d4af7f;
+    cursor: pointer;
+    transition: all 0.3s;
+    background-color: #fffaf0;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  }
+
+  .options button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  }
+
+  .correct {
+    background-color: #8FBC8F !important;
+    color: white;
+    border-color: #6fa86f !important;
+  }
+
+  .wrong {
+    background-color: #FF7F7F !important;
+    color: white;
+    border-color: #e05b5b !important;
+  }
+
+  .result {
+    font-size: 28px;
+    margin-top: 25px;
+    min-height: 40px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="sentence" id="sentence"></div>
+  <div class="options" id="options"></div>
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+const questions = [
+  {sentence: "春天来了，花园里开满了______的花朵。", answer: "万紫千红", options: ["万紫千红","点滴","慢慢"]},
+  {sentence: "明亮的______里，我们一起读书写字。", answer: "教室", options: ["教室","列车","泪水"]},
+  {sentence: "老师请小明站起来______课文。", answer: "朗读", options: ["朗读","发现","认识"]},
+  {sentence: "呜——一辆长长的______开走了。", answer: "列车", options: ["列车","前进","感受"]},
+  {sentence: "妈妈说，外面的______很大很精彩。", answer: "世界", options: ["世界","泪水","慢慢"]},
+  {sentence: "我能______小猫柔软的毛。", answer: "感受", options: ["感受","慢慢","前进"]},
+  {sentence: "我们要把水龙头里流出的______水珠都接住。", answer: "点滴", options: ["点滴","朗读","列车"]},
+  {sentence: "摔倒了很疼，我的眼睛里流出了______。", answer: "泪水", options: ["泪水","发现","慢慢"]},
+  {sentence: "小乌龟______地爬向终点。", answer: "慢慢", options: ["慢慢","认识","点滴"]},
+  {sentence: "今天，我______了一个新朋友。", answer: "认识", options: ["认识","前进","教室"]},
+  {sentence: "汽车开足马力，继续向前______。", answer: "前进", options: ["前进","世界","发现"]},
+  {sentence: "我在草地上______了一只小小的蚂蚁。", answer: "发现", options: ["发现","朗读","点滴"]},
+  {sentence: "小花猫______地走过来，想要抓蝴蝶。", answer: "悄悄", options: ["悄悄","泪水","教室"]}
+];
+
+let current = 0;
+
+function showQuestion() {
+  if (current >= questions.length) {
+    document.getElementById("sentence").innerText = "🎉 恭喜完成所有题目！";
+    document.getElementById("options").innerHTML = "";
+    return;
+  }
+
+  const q = questions[current];
+  document.getElementById("sentence").innerText = q.sentence;
+  const optionsDiv = document.getElementById("options");
+  optionsDiv.innerHTML = "";
+  document.getElementById("result").innerText = "";
+
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.onclick = () => checkAnswer(btn, opt);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn, selected) {
+  const q = questions[current];
+  const resultDiv = document.getElementById("result");
+
+  if (selected === q.answer) {
+    btn.classList.add("correct");
+    resultDiv.innerText = "✅ 正确！";
+    current++;
+    setTimeout(showQuestion, 800);
+  } else {
+    btn.classList.add("wrong");
+    resultDiv.innerText = "❌ 错误，请再试一次。";
+  }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
